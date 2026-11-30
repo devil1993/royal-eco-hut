@@ -1,0 +1,16 @@
+---
+// Swap-ready photo frame. Once the client supplies photos, render an <Image> inside it
+// with the same ratio. Until then it shows a tonal placeholder.
+interface Props { ratio?: string; label?: string; tone?: 'tea' | 'river' | 'clay'; }
+const { ratio = '4 / 5', label = 'Photo', tone = 'tea' } = Astro.props;
+---
+<figure class={`slot slot--${tone}`} style={`aspect-ratio:${ratio}`} aria-hidden="true">
+  <figcaption>{label}</figcaption>
+</figure>
+<style>
+  .slot { margin: 0 0 var(--space-s); position: relative; overflow: hidden; display: grid; place-items: end start; padding: 1rem; }
+  .slot--tea { background: linear-gradient(160deg, #5f7d52, #26382a); }
+  .slot--river { background: linear-gradient(170deg, #9bb3b2, #3e5a5d); }
+  .slot--clay { background: linear-gradient(160deg, #cfa987, #7d4b2e); }
+  figcaption { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
+</style>

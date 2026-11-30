@@ -1,61 +1,103 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 import site from '../content/site.json';
+import { whatsappLink } from '../lib/whatsapp';
 
 const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.data.order);
 const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
-const experiences = await getCollection('experiences');
-const rendered = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
+const experiences = (await getCollection('experiences')).filter((e) => e.data.confirmed);
+const tones = ['tea', 'river'] as const;
 ---
+<Base title={`${site.name} | Riverside retreat in the Dooars`}>
+  <section class="hero">
+    <PhotoSlot ratio="auto" label="Hero: river at dawn" tone="river" />
+    <div class="hero__text wrap reveal">
+      <p class="eyebrow light">{site.location.area} · Dooars</p>
+      <h1>{site.tagline}</h1>
+      <a class="btn btn--light" href={whatsappLink()}>Plan your stay</a>
+    </div>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{site.name}</title>
-		<style>
-			body { font: 18px/1.6 Georgia, serif; max-width: 42rem; margin: 4rem auto; padding: 0 1rem; color: #2b2a26; background: #f6f3ec; }
-			h1, h2 { font-weight: 400; }
-			h2 { margin-top: 3rem; border-top: 1px solid #d8d2c4; padding-top: 1rem; }
-			.todo { color: #9a5b00; }
-			small { color: #6b675c; }
-		</style>
-	</head>
-	<body>
-		<p><small>Content preview (step 3). Design comes in step 4.</small></p>
-		<h1>{site.name}</h1>
-		<p><em>{site.tagline}</em></p>
-		<p>{site.intro}</p>
-		<p><small>{site.location.area}, {site.location.region} {site.location.pin}</small></p>
+  <section class="section wrap intro">
+    <p class="eyebrow">Welcome</p>
+    <p class="lead">{site.intro}</p>
+  </section>
 
-		<h2>Stay</h2>
-		{rendered.map((s) => (
-			<section>
-				<h3>{s.data.name}</h3>
-				<p>{s.data.summary}</p>
-				<p class="todo"><small>Price: {s.data.price} · Sleeps: {s.data.sleeps}</small></p>
-				<div class="todo"><s.Content /></div>
-			</section>
-		))}
+  <section id="stay" class="section sand">
+    <div class="wrap">
+      <p class="eyebrow">The stay</p>
+      <h2>Rest, close to the water</h2>
+      <div class="grid2">
+        {stays.map((s, i) => (
+          <article>
+            <PhotoSlot ratio="4 / 5" label={s.data.name} tone={tones[i % 2]} />
+            <h3>{s.data.name}</h3>
+            <p>{s.data.summary}</p>
+            <p class="muted"><small>{s.data.price}</small></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-		<h2>Experiences</h2>
-		<ul>
-			{experiences.map((e) => (
-				<li class={e.data.confirmed ? '' : 'todo'}><strong>{e.data.title}</strong>. {e.data.text}</li>
-			))}
-		</ul>
+  <section id="experiences" class="section wrap">
+    <p class="eyebrow">Experiences</p>
+    <h2>Days shaped by the land</h2>
+    <ul class="list">
+      {experiences.map((e) => <li><h3>{e.data.title}</h3><p>{e.data.text}</p></li>)}
+    </ul>
+  </section>
 
-		<h2>Nearby</h2>
-		<ul>
-			{places.map((p) => (
-				<li><strong>{p.data.name}</strong>. {p.data.summary} <span class="todo"><small>{p.data.distance}</small></span></li>
-			))}
-		</ul>
+  <section id="surroundings" class="section deep">
+    <div class="wrap">
+      <p class="eyebrow light">Surroundings</p>
+      <h2>Tea gardens, forest and the foothills</h2>
+      <ul class="places">
+        {places.map((p) => <li><h3>{p.data.name}</h3><p>{p.data.summary}</p></li>)}
+      </ul>
+    </div>
+  </section>
 
-		<h2>Contact</h2>
-		<p class="todo"><small>{site.contact.whatsapp}<br />{site.contact.phones[0]}<br />{site.contact.email}</small></p>
-	</body>
-</html>
+  <section id="social" class="section wrap">
+    <p class="eyebrow">Follow along</p>
+    <h2>From our stream</h2>
+    <div class="grid3">
+      <PhotoSlot ratio="1 / 1" label="Social post" tone="tea" />
+      <PhotoSlot ratio="1 / 1" label="Social post" tone="clay" />
+      <PhotoSlot ratio="1 / 1" label="Social post" tone="river" />
+    </div>
+    <p><a href={site.social.facebook} rel="noopener">Facebook</a> · Instagram (TODO(client))</p>
+  </section>
+
+  <section id="contact" class="section sand center">
+    <div class="wrap">
+      <h2>Come and stay a while</h2>
+      <p class="mx">Message us on WhatsApp for dates, rooms and transfers.</p>
+      <a class="btn" href={whatsappLink()}>Message on WhatsApp</a>
+      <p class="muted mt"><small>{site.location.area}, {site.location.region} {site.location.pin}</small></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; }
+  .hero :global(.slot) { position: absolute; inset: 0; aspect-ratio: auto !important; margin: 0; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 32 24 / 0.65), transparent 55%); }
+  .hero__text { position: relative; z-index: 1; padding-bottom: var(--space-l); }
+  .hero h1 { max-width: 14ch; }
+  .eyebrow.light { color: #cfdcd0; }
+  .intro .lead { font: var(--step-1)/1.6 var(--font-display); max-width: 34rem; }
+  .sand { background: var(--paper-deep); }
+  .deep { background: var(--tea-deep); color: #e8ede4; }
+  .center { text-align: center; }
+  .mx { margin-inline: auto; }
+  .mt { margin: var(--space-m) auto 0; }
+  .muted { color: var(--ink-soft); }
+  .grid2 { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: var(--space-m); }
+  .grid3 { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin-block: var(--space-m); }
+  .list, .places { list-style: none; padding: 0; margin: var(--space-m) 0 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .places li { border-top: 1px solid rgb(255 255 255 / 0.25); padding-top: 1rem; }
+  .list li { border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>

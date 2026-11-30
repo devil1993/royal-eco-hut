@@ -1,0 +1,22 @@
+---
+import { whatsappLink } from '../lib/whatsapp';
+const links = [['Stay', '#stay'], ['Experiences', '#experiences'], ['Surroundings', '#surroundings'], ['Contact', '#contact']];
+---
+<header class="bar">
+  <a class="brand" href="/">Royal Eco Hut</a>
+  <nav aria-label="Primary">
+    <ul>
+      {links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+    </ul>
+  </nav>
+  <a class="btn btn--light" href={whatsappLink()}>Enquire</a>
+</header>
+<style>
+  .bar { position: absolute; inset: 0 0 auto 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 2rem; color: #fff; }
+  .brand { font-family: var(--font-display); font-size: var(--step-1); text-decoration: none; }
+  ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase; }
+  ul a { text-decoration: none; }
+  ul a:hover { text-decoration: underline; }
+  .btn { padding: 0.6rem 1.2rem; }
+  @media (max-width: 52rem) { ul { display: none; } .bar { padding: 1rem; } }
+</style>
