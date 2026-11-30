@@ -1,5 +1,11 @@
 {
   "source": "https://www.google.com/maps/place/Royal+Eco+Hut/data=!4m2!3m1!1s0x0:0x15c5ef6e652638fc",
-  "note": "TODO(client): paste real Google reviews of 4 or 5 stars. Each: name, rating (4 or 5), text (verbatim, trim with ... only), date (e.g. 'March 2025'). Show first name and initial only.",
-  "reviews": []
+  "sample": true,
+  "note": "SAMPLE reviews for the demo, written by us, NOT real guests. TODO(client): replace with real Google reviews of 4 or 5 stars (verbatim, first name and initial) and set sample to false.",
+  "reviews": [
+    { "name": "Sample A.", "rating": 5, "text": "We woke to mist on the river and a forest on the far bank. We did not want to leave.", "date": "Sample" },
+    { "name": "Sample B.", "rating": 5, "text": "Quiet, green and unhurried. The evening campfire was the highlight.", "date": "Sample" },
+    { "name": "Sample C.", "rating": 4, "text": "A lovely base for the Dooars. Easy to arrange a safari, and the tea gardens are right there.", "date": "Sample" },
+    { "name": "Sample D.", "rating": 5, "text": "Simple rooms, warm hosts and food we are still talking about.", "date": "Sample" }
+  ]
 }

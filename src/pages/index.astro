@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import Testimonials from '../components/Testimonials.astro';
 import site from '../content/site.json';
+import social from '../content/social.json';
 import { whatsappLink } from '../lib/whatsapp';
 
 const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.data.order);
@@ -13,7 +14,7 @@ const tones = ['tea', 'river'] as const;
 ---
 <Base title={`${site.name} | Riverside retreat in the Dooars`}>
   <section class="hero">
-    <PhotoSlot ratio="auto" label="Hero: river at dawn" tone="river" />
+    <PhotoSlot ratio="auto" label="Hero: river at dawn" tone="river" photo="river-dawn" eager sizes="100vw" alt="Mist lifting off the river at first light" />
     <div class="hero__text wrap reveal">
       <p class="eyebrow light">{site.location.area} · Dooars</p>
       <h1>{site.tagline}</h1>
@@ -22,8 +23,11 @@ const tones = ['tea', 'river'] as const;
   </section>
 
   <section class="section wrap intro">
-    <p class="eyebrow">Welcome</p>
-    <p class="lead">{site.intro}</p>
+    <div>
+      <p class="eyebrow">Welcome</p>
+      <p class="lead">{site.intro}</p>
+    </div>
+    <PhotoSlot ratio="4 / 5" label="Tea garden" tone="tea" photo="tea-hills" alt="Rows of tea bushes climbing a green hillside" />
   </section>
 
   <section id="stay" class="section sand">
@@ -33,7 +37,7 @@ const tones = ['tea', 'river'] as const;
       <div class="grid2">
         {stays.map((s, i) => (
           <article>
-            <PhotoSlot ratio="4 / 5" label={s.data.name} tone={tones[i % 2]} />
+            <PhotoSlot ratio="4 / 5" label={s.data.name} tone={tones[i % 2]} photo={s.data.image} alt={s.data.name} sizes="(min-width: 60rem) 40vw, 100vw" />
             <h3>{s.data.name}</h3>
             <p>{s.data.summary}</p>
             <p class="muted"><small>{s.data.price}</small></p>
@@ -49,12 +53,18 @@ const tones = ['tea', 'river'] as const;
     <ul class="list">
       {experiences.map((e) => <li><h3>{e.data.title}</h3><p>{e.data.text}</p></li>)}
     </ul>
+    <div class="grid3 wide">
+      <PhotoSlot ratio="4 / 3" label="Campfire" tone="clay" photo="bonfire" alt="Guests gathered around an evening campfire" sizes="(min-width: 60rem) 33vw, 100vw" />
+      <PhotoSlot ratio="4 / 3" label="Lawn" tone="tea" photo="lawn" alt="A path through the resort lawn" sizes="(min-width: 60rem) 33vw, 100vw" />
+      <PhotoSlot ratio="4 / 3" label="Pavilion" tone="river" photo="pavilion" alt="Open-air pavilion on a stone base" sizes="(min-width: 60rem) 33vw, 100vw" />
+    </div>
   </section>
 
   <section id="surroundings" class="section deep">
     <div class="wrap">
       <p class="eyebrow light">Surroundings</p>
       <h2>Tea gardens, forest and the foothills</h2>
+      <PhotoSlot ratio="21 / 9" label="Tea garden" tone="tea" photo="tea-field" alt="Tea bushes under tall shade trees" sizes="100vw" />
       <ul class="places">
         {places.map((p) => <li><h3>{p.data.name}</h3><p>{p.data.summary}</p></li>)}
       </ul>
@@ -66,11 +76,17 @@ const tones = ['tea', 'river'] as const;
   <section id="social" class="section wrap">
     <p class="eyebrow">Follow along</p>
     <h2>From our stream</h2>
-    <div class="grid3">
-      <PhotoSlot ratio="1 / 1" label="Social post" tone="tea" />
-      <PhotoSlot ratio="1 / 1" label="Social post" tone="clay" />
-      <PhotoSlot ratio="1 / 1" label="Social post" tone="river" />
-    </div>
+    {social.sample && <p class="sample">Sample content for the demo. Real posts replace these.</p>}
+    <ul class="posts">
+      {social.posts.map((p) => (
+        <li>
+          <a href={p.permalink} rel="noopener">
+            <PhotoSlot ratio="1 / 1" label="Post" tone="tea" photo={p.image} alt={p.caption} sizes="(min-width: 60rem) 25vw, 50vw" />
+            <span>{p.caption}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
     <p class="links"><a href={site.social.facebook} rel="noopener">Facebook</a> · <a href={site.social.facebookReels} rel="noopener">Reels</a> · <a href={site.social.instagramLocation} rel="noopener">Instagram</a></p>
   </section>
 
@@ -91,6 +107,12 @@ const tones = ['tea', 'river'] as const;
   .hero__text { position: relative; z-index: 1; padding-bottom: var(--space-l); }
   .hero h1 { max-width: 14ch; }
   .eyebrow.light { color: #cfdcd0; }
+  .intro { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); align-items: center; }
+  .wide { margin-top: var(--space-m); }
+  .posts { list-style: none; padding: 0; margin: var(--space-m) 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  .posts a { text-decoration: none; display: block; }
+  .posts span { font-size: var(--step--1); color: var(--ink-soft); display: block; }
+  .sample { font-size: var(--step--1); color: var(--clay); letter-spacing: 0.08em; }
   .intro .lead { font: var(--step-1)/1.6 var(--font-display); max-width: 34rem; }
   .sand { background: var(--paper-deep); }
   .deep { background: var(--tea-deep); color: #e8ede4; }

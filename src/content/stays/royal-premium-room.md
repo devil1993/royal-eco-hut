@@ -5,6 +5,6 @@ summary: Calm, comfortable and close to the river. Your window opens to the fore
 price: "TODO(client)"
 sleeps: "TODO(client)"
 amenities: []
-image: null
+image: room-3
 ---
 TODO(client): description, bed type, view, bathroom, what is included.

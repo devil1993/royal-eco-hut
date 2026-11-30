@@ -1,4 +1,14 @@
 {
-  "note": "TODO(client): replace with real posts. Each: image (path under src/assets/social), caption, permalink.",
-  "posts": []
+  "note": "SAMPLE posts for the demo. TODO(client): replace with real posts. Each: image (key of a file in src/assets), caption, permalink. Remove \"sample\" when real.",
+  "sample": true,
+  "posts": [
+    { "image": "bonfire", "caption": "Evenings end around the fire.", "permalink": "https://www.facebook.com/royalecohut/" },
+    { "image": "tea-hills", "caption": "Morning walk through the tea.", "permalink": "https://www.facebook.com/royalecohut/" },
+    { "image": "river-dawn", "caption": "First light on the Jaldhaka.", "permalink": "https://www.facebook.com/royalecohut/reels/" },
+    { "image": "food", "caption": "A table of local flavours.", "permalink": "https://www.facebook.com/royalecohut/" },
+    { "image": "cottage", "caption": "Your cottage, our porch.", "permalink": "https://www.facebook.com/royalecohut/" },
+    { "image": "lawn", "caption": "Slow afternoons on the lawn.", "permalink": "https://www.facebook.com/royalecohut/reels/" },
+    { "image": "pavilion", "caption": "The pavilion at dusk.", "permalink": "https://www.facebook.com/royalecohut/" },
+    { "image": "tea-field", "caption": "Tea country, all around.", "permalink": "https://www.instagram.com/explore/locations/2175048359432085/royal-eco-hut/recent/" }
+  ]
 }

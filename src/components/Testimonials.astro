@@ -10,6 +10,7 @@ const showDraft = reviews.length === 0 && import.meta.env.DEV;
     <div class="wrap">
       <p class="eyebrow">Guest words</p>
       <h2>Kind things guests have said</h2>
+      {data.sample && <p class="sample">Sample reviews for the demo. Real Google reviews replace these.</p>}
       <div class="grid">
         {reviews.map((r: { name: string; rating: number; text: string; date: string }) => (
           <figure>
@@ -31,6 +32,7 @@ const showDraft = reviews.length === 0 && import.meta.env.DEV;
   blockquote { margin: 0; font: var(--step-1)/1.5 var(--font-display); }
   blockquote p { margin: 0 0 var(--space-s); }
   figcaption { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .sample { font-size: var(--step--1); color: var(--clay); letter-spacing: 0.08em; }
   .draft { color: var(--ink-soft); font-style: italic; }
   .more { margin-top: var(--space-m); font-size: var(--step--1); }
 </style>
