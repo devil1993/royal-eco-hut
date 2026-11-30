@@ -15,8 +15,10 @@
     "email": "TODO(client): old site lists royalecohut2018@gmail.com"
   },
   "social": {
-    "facebook": "https://www.facebook.com/royalecohut",
-    "instagram": "TODO(client): verify handle (@royal.eco.hut or royal_eco_hut)"
+    "facebook": "https://www.facebook.com/royalecohut/",
+    "facebookReels": "https://www.facebook.com/royalecohut/reels/",
+    "instagramLocation": "https://www.instagram.com/explore/locations/2175048359432085/royal-eco-hut/recent/",
+    "instagramProfile": "TODO(client): profile URL, e.g. @royal.eco.hut or royal_eco_hut"
   },
   "timings": {
     "checkIn": "TODO(client)",
