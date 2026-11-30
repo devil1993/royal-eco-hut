@@ -1,0 +1,36 @@
+---
+import data from '../content/reviews.json';
+
+// Only 4 and 5 star reviews are shown, by agreement with the client.
+const reviews = data.reviews.filter((r: { rating: number }) => r.rating >= 4).slice(0, 4);
+const showDraft = reviews.length === 0 && import.meta.env.DEV;
+---
+{(reviews.length > 0 || showDraft) && (
+  <section id="reviews" class="section sand">
+    <div class="wrap">
+      <p class="eyebrow">Guest words</p>
+      <h2>Kind things guests have said</h2>
+      <div class="grid">
+        {reviews.map((r: { name: string; rating: number; text: string; date: string }) => (
+          <figure>
+            <p class="stars" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</p>
+            <blockquote><p>{r.text}</p></blockquote>
+            <figcaption>{r.name} · {r.date}</figcaption>
+          </figure>
+        ))}
+        {showDraft && <p class="draft">Dev preview: no reviews yet. Add them to src/content/reviews.json. This notice does not appear on the live site.</p>}
+      </div>
+      <p class="more"><a href={data.source} rel="noopener">Read all reviews on Google</a></p>
+    </div>
+  </section>
+)}
+<style>
+  .grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: var(--space-m); }
+  figure { margin: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .stars { color: var(--clay); letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+  blockquote { margin: 0; font: var(--step-1)/1.5 var(--font-display); }
+  blockquote p { margin: 0 0 var(--space-s); }
+  figcaption { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .draft { color: var(--ink-soft); font-style: italic; }
+  .more { margin-top: var(--space-m); font-size: var(--step--1); }
+</style>
