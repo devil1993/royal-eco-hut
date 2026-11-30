@@ -1,0 +1,13 @@
+# Plan and status
+
+Stack decided: see `adr/`. Each step is a small commit.
+
+1. [x] Foundations: git, docs, ADRs, claude.md cleanup
+2. [ ] Scaffold Astro, tokens, base layout, deploy config
+3. [ ] Content: extract copy and image inventory into `src/content/`, rewrite in the house tone, mark `TODO(client)`
+4. [ ] Design system: palette, type, spacing, components, image slots
+5. [ ] Pages: Home, The Stay, Dining, Experiences, Surroundings, Gallery, Contact
+6. [ ] Social stream (curated JSON) and WhatsApp links with prefilled messages
+7. [ ] QA: Lighthouse mobile, keyboard and contrast, structured data, sitemap, analytics, launch
+
+Not in scope at launch: backend, CMS, booking engine, payments, blog (pending client).
