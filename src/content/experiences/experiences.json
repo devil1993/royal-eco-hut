@@ -1,0 +1,8 @@
+[
+  { "id": "jeep-safari", "title": "Jeep safari", "text": "Set out at first light for wildlife drives through the forests of the Dooars, arranged for you by the resort.", "confirmed": true },
+  { "id": "campfire", "title": "Campfire barbecue", "text": "End the day around a crackling fire, with a barbecue under the open sky.", "confirmed": true },
+  { "id": "tribal-dance", "title": "Tribal dance", "text": "An evening of music and dance by local tribal communities, arranged on request.", "confirmed": true },
+  { "id": "transfers", "title": "Pickup and drop", "text": "From the airport, railway station or bus stand, by prior appointment.", "confirmed": true },
+  { "id": "TODO-rock-climbing", "title": "Rock climbing", "text": "TODO(client): listed on the old site, confirm it is offered.", "confirmed": false },
+  { "id": "TODO-elephant-safari", "title": "Elephant safari", "text": "TODO(client): listed on the old site, confirm it is offered.", "confirmed": false }
+]

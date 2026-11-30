@@ -1,0 +1,25 @@
+{
+  "name": "Royal Eco Hut",
+  "tagline": "Wake to the river. Fall asleep to the forest.",
+  "intro": "Welcome to Royal Eco Hut, a quiet retreat on the banks of the Jaldhaka. Across the water, the Chapramari forest. Behind you, a tea garden and the long line of the Himalayas. Slow down, you have arrived.",
+  "location": {
+    "area": "Khairbari, Nagrakata",
+    "region": "Dooars, West Bengal",
+    "pin": "735225"
+  },
+  "contact": {
+    "whatsapp": "TODO(client): confirm number, digits only, e.g. 91XXXXXXXXXX",
+    "phones": [
+      "TODO(client): confirm which of +91 90512 72020 / +91 82507 99781 is current"
+    ],
+    "email": "TODO(client): old site lists royalecohut2018@gmail.com"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/royalecohut",
+    "instagram": "TODO(client): verify handle (@royal.eco.hut or royal_eco_hut)"
+  },
+  "timings": {
+    "checkIn": "TODO(client)",
+    "checkOut": "TODO(client)"
+  }
+}

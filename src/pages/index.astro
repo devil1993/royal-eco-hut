@@ -1,4 +1,11 @@
 ---
+import { getCollection, render } from 'astro:content';
+import site from '../content/site.json';
+
+const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.data.order);
+const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+const experiences = await getCollection('experiences');
+const rendered = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
 ---
 
 <html lang="en">
@@ -8,9 +15,47 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{site.name}</title>
+		<style>
+			body { font: 18px/1.6 Georgia, serif; max-width: 42rem; margin: 4rem auto; padding: 0 1rem; color: #2b2a26; background: #f6f3ec; }
+			h1, h2 { font-weight: 400; }
+			h2 { margin-top: 3rem; border-top: 1px solid #d8d2c4; padding-top: 1rem; }
+			.todo { color: #9a5b00; }
+			small { color: #6b675c; }
+		</style>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<p><small>Content preview (step 3). Design comes in step 4.</small></p>
+		<h1>{site.name}</h1>
+		<p><em>{site.tagline}</em></p>
+		<p>{site.intro}</p>
+		<p><small>{site.location.area}, {site.location.region} {site.location.pin}</small></p>
+
+		<h2>Stay</h2>
+		{rendered.map((s) => (
+			<section>
+				<h3>{s.data.name}</h3>
+				<p>{s.data.summary}</p>
+				<p class="todo"><small>Price: {s.data.price} · Sleeps: {s.data.sleeps}</small></p>
+				<div class="todo"><s.Content /></div>
+			</section>
+		))}
+
+		<h2>Experiences</h2>
+		<ul>
+			{experiences.map((e) => (
+				<li class={e.data.confirmed ? '' : 'todo'}><strong>{e.data.title}</strong>. {e.data.text}</li>
+			))}
+		</ul>
+
+		<h2>Nearby</h2>
+		<ul>
+			{places.map((p) => (
+				<li><strong>{p.data.name}</strong>. {p.data.summary} <span class="todo"><small>{p.data.distance}</small></span></li>
+			))}
+		</ul>
+
+		<h2>Contact</h2>
+		<p class="todo"><small>{site.contact.whatsapp}<br />{site.contact.phones[0]}<br />{site.contact.email}</small></p>
 	</body>
 </html>
