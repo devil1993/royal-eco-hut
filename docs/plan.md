@@ -3,7 +3,7 @@
 Stack decided: see `adr/`. Each step is a small commit.
 
 1. [x] Foundations: git, docs, ADRs, claude.md cleanup
-2. [ ] Scaffold Astro, tokens, base layout, deploy config
+2. [x] Scaffold Astro, tokens, base layout, deploy config
 3. [ ] Content: extract copy and image inventory into `src/content/`, rewrite in the house tone, mark `TODO(client)`
 4. [ ] Design system: palette, type, spacing, components, image slots
 5. [ ] Pages: Home, The Stay, Dining, Experiences, Surroundings, Gallery, Contact
