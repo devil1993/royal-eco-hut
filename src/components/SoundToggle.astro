@@ -1,0 +1,54 @@
+---
+// Opt-in ambient sound. Off by default, nothing is downloaded until the first tap.
+// TODO(client): replace public/audio/river-ambience.wav with a recording of the real river.
+const src = '/audio/river-ambience.wav';
+---
+<button class="sound" type="button" aria-pressed="false" data-src={src}>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="label">Listen to the river</span>
+</button>
+
+<style>
+  .sound {
+    position: fixed; left: 1rem; bottom: 1rem; z-index: 6; display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 1rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 2rem;
+    background: rgb(31 42 36 / 0.72); color: #fff; backdrop-filter: blur(6px);
+    font: var(--step--1)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.4s var(--ease);
+  }
+  .sound:hover { background: rgb(31 42 36 / 0.9); }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1px solid currentColor; }
+  .sound[aria-pressed='true'] .dot { background: #9bc79a; border-color: #9bc79a; animation: pulse 3s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .sound[aria-pressed='true'] .dot { animation: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.sound');
+  const label = btn?.querySelector('.label');
+  let audio: HTMLAudioElement | undefined;
+  let fade: number | undefined;
+  const TARGET = 0.35;
+
+  function ramp(to: number, done?: () => void) {
+    clearInterval(fade);
+    fade = window.setInterval(() => {
+      if (!audio) return;
+      const step = to > audio.volume ? 0.02 : -0.02;
+      audio.volume = Math.min(1, Math.max(0, audio.volume + step));
+      if (Math.abs(audio.volume - to) < 0.021) { audio.volume = to; clearInterval(fade); done?.(); }
+    }, 60);
+  }
+
+  function setState(on: boolean) {
+    btn?.setAttribute('aria-pressed', String(on));
+    if (label) label.textContent = on ? 'Sound on' : 'Listen to the river';
+  }
+
+  btn?.addEventListener('click', async () => {
+    const on = btn.getAttribute('aria-pressed') === 'true';
+    if (on) { setState(false); ramp(0, () => audio?.pause()); return; }
+    audio ??= Object.assign(new Audio(btn.dataset.src), { loop: true, volume: 0 });
+    try { await audio.play(); setState(true); ramp(TARGET); } catch { setState(false); }
+  });
+</script>
