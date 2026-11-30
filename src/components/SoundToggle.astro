@@ -28,7 +28,37 @@ const src = '/audio/river-ambience.wav';
   const label = btn?.querySelector('.label');
   let audio: HTMLAudioElement | undefined;
   let fade: number | undefined;
-  const TARGET = 0.35;
+  const TARGET = 0.12;
+  let ctx: AudioContext | undefined;
+  let birds: number | undefined;
+
+  // One bird call: a few short rising or falling sine notes, very quiet.
+  function chirp() {
+    if (!ctx) return;
+    const base = 2200 + Math.random() * 2400;
+    const notes = 2 + Math.floor(Math.random() * 4);
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    let t = ctx.currentTime + 0.05;
+    for (let i = 0; i < notes; i++) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const len = 0.07 + Math.random() * 0.08;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(base, t);
+      osc.frequency.exponentialRampToValueAtTime(base * (1 + 0.25 * dir), t + len);
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.018, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + len + 0.02);
+      t += len + 0.05 + Math.random() * 0.06;
+    }
+  }
+
+  function scheduleBirds() {
+    birds = window.setTimeout(() => { chirp(); scheduleBirds(); }, 4000 + Math.random() * 9000);
+  }
 
   function ramp(to: number, done?: () => void) {
     clearInterval(fade);
@@ -47,8 +77,8 @@ const src = '/audio/river-ambience.wav';
 
   btn?.addEventListener('click', async () => {
     const on = btn.getAttribute('aria-pressed') === 'true';
-    if (on) { setState(false); ramp(0, () => audio?.pause()); return; }
+    if (on) { setState(false); clearTimeout(birds); ramp(0, () => audio?.pause()); return; }
     audio ??= Object.assign(new Audio(btn.dataset.src), { loop: true, volume: 0 });
-    try { await audio.play(); setState(true); ramp(TARGET); } catch { setState(false); }
+    try { await audio.play(); ctx ??= new AudioContext(); await ctx.resume(); setState(true); ramp(TARGET); scheduleBirds(); } catch { setState(false); }
   });
 </script>
