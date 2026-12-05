@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { whatsappLink } from '../lib/whatsapp';
+
+const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.data.order);
+const items = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
+---
+<Base title="The stay | Royal Eco Hut" description="Rooms and cottages beside the Jaldhaka river, among the tea gardens of the Dooars.">
+  <PageHero eyebrow="The stay" title="Rest, close to the water" intro="Simple, comfortable rooms with the river on one side and the tea on the other." photo="room-4" alt="A bamboo-panelled room with a window to the green outside" />
+  {items.map((s, i) => (
+    <section class={`section stay ${i % 2 ? 'sand' : ''}`}>
+      <div class="wrap row">
+        <PhotoSlot ratio="4 / 3" label={s.data.name} tone={i % 2 ? 'river' : 'tea'} photo={s.data.image} alt={s.data.name} />
+        <div>
+          <h2>{s.data.name}</h2>
+          <p>{s.data.summary}</p>
+          <dl>
+            <dt>From</dt><dd class="todo">{s.data.price}</dd>
+            <dt>Sleeps</dt><dd class="todo">{s.data.sleeps}</dd>
+          </dl>
+          <div class="todo body"><s.Content /></div>
+          <a class="btn" href={whatsappLink(`Hello Royal Eco Hut, I would like to enquire about the ${s.data.name}.`)}>Enquire on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .sand { background: var(--paper-deep); }
+  .row { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); align-items: center; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.5rem; margin: 0 0 var(--space-s); font-size: var(--step--1); letter-spacing: 0.08em; }
+  dt { text-transform: uppercase; color: var(--river); }
+  dd { margin: 0; }
+  .todo { color: var(--ink-soft); }
+  .body { margin-bottom: var(--space-s); }
+</style>

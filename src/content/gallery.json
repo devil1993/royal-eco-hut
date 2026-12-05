@@ -1,0 +1,16 @@
+{
+  "note": "SAMPLE selection from stock and old-site photos. TODO(client): replace with the chosen client photos. Each: image (key of a file in src/assets), alt, ratio.",
+  "sample": true,
+  "photos": [
+    { "image": "river-dawn", "alt": "Mist lifting off the river at first light", "ratio": "3 / 2" },
+    { "image": "room-1", "alt": "A bright room with orange accents", "ratio": "4 / 3" },
+    { "image": "tea-hills", "alt": "Rows of tea bushes on a green hillside", "ratio": "3 / 2" },
+    { "image": "cottage", "alt": "A cottage porch with chairs and a view of the fields", "ratio": "4 / 3" },
+    { "image": "bonfire", "alt": "An evening campfire gathering", "ratio": "4 / 3" },
+    { "image": "room-2", "alt": "A room with deep red curtains", "ratio": "4 / 3" },
+    { "image": "building", "alt": "The main building with a red staircase", "ratio": "4 / 3" },
+    { "image": "food", "alt": "A table of local dishes", "ratio": "4 / 3" },
+    { "image": "room-5", "alt": "A wood-lined room with a view of the green", "ratio": "4 / 3" },
+    { "image": "lawn", "alt": "A path through the resort lawn", "ratio": "4 / 3" }
+  ]
+}

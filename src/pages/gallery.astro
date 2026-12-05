@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import gallery from '../content/gallery.json';
+---
+<Base title="Gallery | Royal Eco Hut" description="Photographs of Royal Eco Hut, the Jaldhaka river and the tea gardens of the Dooars.">
+  <PageHero eyebrow="Gallery" title="A look around" photo="tea-hills" alt="Rows of tea bushes on a green hillside" />
+  <section class="section wrap">
+    {gallery.sample && <p class="sample">Sample photographs for the demo. Client photos replace these.</p>}
+    <ul class="masonry">
+      {gallery.photos.map((p) => (
+        <li><PhotoSlot ratio={p.ratio} label="Photo" tone="tea" photo={p.image} alt={p.alt} sizes="(min-width: 60rem) 33vw, 100vw" /></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .masonry { list-style: none; padding: 0; margin: 0; columns: 3 16rem; column-gap: 0.75rem; }
+  .masonry li { break-inside: avoid; margin-bottom: 0.75rem; }
+  .masonry :global(.slot) { margin: 0; }
+  .sample { font-size: var(--step--1); color: var(--clay); letter-spacing: 0.08em; }
+</style>

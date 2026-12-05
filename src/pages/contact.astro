@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+import { whatsappLink } from '../lib/whatsapp';
+
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Royal Eco Hut, Khairbari, Nagrakata, West Bengal 735225');
+---
+<Base title="Contact | Royal Eco Hut" description="Message Royal Eco Hut on WhatsApp to plan your stay near Nagrakata in the Dooars.">
+  <PageHero eyebrow="Contact" title="Come and stay a while" intro="The easiest way to reach us is WhatsApp. Tell us your dates and we will reply." photo="river-dawn" tone="river" alt="Mist lifting off the river at first light" />
+  <section id="contact" class="section wrap grid">
+    <div>
+      <h2>Plan your stay</h2>
+      <p>Message us for dates, rooms, transfers and activities.</p>
+      <p><a class="btn" href={whatsappLink()}>Message on WhatsApp</a></p>
+      <p class="todo"><small>{site.contact.whatsapp}</small></p>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <p>{site.location.area}<br />{site.location.region} {site.location.pin}</p>
+      <p><a href={mapUrl} rel="noopener">Open in Google Maps</a></p>
+      <p class="todo"><small>Check-in {site.timings.checkIn} · Check-out {site.timings.checkOut}</small></p>
+    </div>
+    <div>
+      <h2>Follow</h2>
+      <p>
+        <a href={site.social.facebook} rel="noopener">Facebook</a><br />
+        <a href={site.social.facebookReels} rel="noopener">Reels</a><br />
+        <a href={site.social.instagramLocation} rel="noopener">Instagram</a>
+      </p>
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  h2 { font-size: var(--step-1); }
+  .todo { color: var(--ink-soft); }
+</style>

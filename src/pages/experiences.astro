@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { whatsappLink } from '../lib/whatsapp';
+
+const experiences = (await getCollection('experiences')).filter((e) => e.data.confirmed);
+---
+<Base title="Experiences | Royal Eco Hut" description="Jeep safaris, campfire evenings and local culture on the Jaldhaka river in the Dooars.">
+  <PageHero eyebrow="Experiences" title="Days shaped by the land" intro="Nothing hurried. Arrange as much or as little as you like." photo="bonfire" tone="clay" alt="Guests gathered around an evening campfire" />
+  <section class="section wrap">
+    <ul class="list">
+      {experiences.map((e) => <li><h2>{e.data.title}</h2><p>{e.data.text}</p></li>)}
+    </ul>
+    <div class="grid3">
+      <PhotoSlot ratio="4 / 3" label="Lawn" tone="tea" photo="lawn" alt="A path through the resort lawn" />
+      <PhotoSlot ratio="4 / 3" label="Pavilion" tone="river" photo="pavilion" alt="Open-air pavilion on a stone base" />
+      <PhotoSlot ratio="4 / 3" label="Table" tone="clay" photo="food" alt="A table of local dishes" />
+    </div>
+    <p><a class="btn" href={whatsappLink('Hello Royal Eco Hut, I would like to plan activities during my stay.')}>Plan with us on WhatsApp</a></p>
+  </section>
+</Base>
+<style>
+  .list { list-style: none; padding: 0; margin: 0 0 var(--space-l); display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .list li { border-top: 1px solid var(--line); padding-top: 1rem; }
+  h2 { font-size: var(--step-1); }
+  .grid3 { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-bottom: var(--space-m); }
+</style>

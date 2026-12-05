@@ -1,22 +1,41 @@
 ---
 import { whatsappLink } from '../lib/whatsapp';
-const links = [['Stay', '#stay'], ['Experiences', '#experiences'], ['Surroundings', '#surroundings'], ['Contact', '#contact']];
+const links = [['Stay', '/stay'], ['Experiences', '/experiences'], ['Surroundings', '/surroundings'], ['Gallery', '/gallery'], ['Contact', '/contact']];
+const path = Astro.url.pathname.replace(/\/$/, '');
 ---
 <header class="bar">
   <a class="brand" href="/">Royal Eco Hut</a>
-  <nav aria-label="Primary">
+  <nav aria-label="Primary" class="desktop">
     <ul>
-      {links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+      {links.map(([t, h]) => <li><a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a></li>)}
     </ul>
   </nav>
-  <a class="btn btn--light" href={whatsappLink()}>Enquire</a>
+  <a class="btn btn--light enquire" href={whatsappLink()}>Enquire</a>
+  <details class="menu">
+    <summary aria-label="Menu"><span></span><span></span></summary>
+    <nav aria-label="Mobile">
+      <ul>
+        {links.map(([t, h]) => <li><a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a></li>)}
+      </ul>
+    </nav>
+  </details>
 </header>
 <style>
   .bar { position: absolute; inset: 0 0 auto 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 2rem; color: #fff; }
-  .brand { font-family: var(--font-display); font-size: var(--step-1); text-decoration: none; }
+  .brand { font-family: var(--font-display); font-size: var(--step-1); text-decoration: none; margin-right: auto; }
   ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase; }
   ul a { text-decoration: none; }
-  ul a:hover { text-decoration: underline; }
+  ul a:hover, a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.5em; }
   .btn { padding: 0.6rem 1.2rem; }
-  @media (max-width: 52rem) { ul { display: none; } .bar { padding: 1rem; } }
+  .menu { display: none; }
+  summary { list-style: none; cursor: pointer; width: 2.5rem; height: 2.5rem; display: grid; place-content: center; gap: 0.45rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { display: block; width: 1.6rem; height: 1px; background: currentColor; }
+  .menu nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--tea-deep); padding: 1rem 1.5rem 1.5rem; }
+  .menu ul { flex-direction: column; gap: 1.1rem; font-size: var(--step-0); }
+  @media (max-width: 52rem) {
+    .desktop { display: none; }
+    .menu { display: block; }
+    .bar { padding: 1rem; }
+  }
 </style>
