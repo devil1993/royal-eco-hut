@@ -11,7 +11,7 @@ const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.dat
 const items = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
 ---
 <Base title="The stay | Royal Eco Hut" description="Rooms and cottages beside the Jaldhaka river, among the tea gardens of the Dooars.">
-  <PageHero eyebrow="The stay" title="Rest, close to the water" intro="Simple, comfortable rooms with the river on one side and the tea on the other." photo="room-4" alt="A bamboo-panelled room with a window to the green outside" />
+  <PageHero eyebrow="The stay" title="Rest, close to the water" intro="Simple, comfortable rooms with the river on one side and the tea on the other." photo="room-4" pale alt="A bamboo-panelled room with a window to the green outside" />
   {items.map((s, i) => (
     <section class={`section stay ${i % 2 ? 'sand' : ''}`}>
       <div class="wrap row">

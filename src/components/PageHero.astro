@@ -1,9 +1,9 @@
 ---
 import PhotoSlot from './PhotoSlot.astro';
-interface Props { eyebrow: string; title: string; intro?: string; photo?: string; tone?: 'tea' | 'river' | 'clay'; alt?: string; }
-const { eyebrow, title, intro, photo, tone = 'tea', alt = '' } = Astro.props;
+interface Props { eyebrow: string; title: string; intro?: string; photo?: string; tone?: 'tea' | 'river' | 'clay'; alt?: string; pale?: boolean; }
+const { eyebrow, title, intro, photo, tone = 'tea', alt = '', pale = false } = Astro.props;
 ---
-<section class="phero">
+<section class={pale ? 'phero pale' : 'phero'}>
   <PhotoSlot ratio="auto" label="" tone={tone} photo={photo} alt={alt} eager sizes="100vw" />
   <div class="wrap text reveal">
     <p class="eyebrow">{eyebrow}</p>
@@ -15,6 +15,7 @@ const { eyebrow, title, intro, photo, tone = 'tea', alt = '' } = Astro.props;
   .phero { position: relative; min-height: 62svh; display: grid; align-items: end; color: #fff; }
   .phero :global(.slot) { position: absolute; inset: 0; aspect-ratio: auto !important; margin: 0; }
   .phero::after { content: ''; position: absolute; inset: 0; background: var(--veil); }
+  .pale::after { background: var(--veil-pale); }
   .text { position: relative; z-index: 1; padding-block: 8rem var(--space-l); }
   .eyebrow { color: #e6eee4; }
   h1 { font-size: var(--step-3); max-width: 16ch; }

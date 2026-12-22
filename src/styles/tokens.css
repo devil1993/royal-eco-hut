@@ -10,8 +10,11 @@
   --clay: #a9663f;       /* earthen accent, large text and lines only */
   --line: #d6d0c0;
 
-  /* Shade over hero photos. Keeps white text readable on pale skies. */
+  /* Shade over hero photos so white text stays readable. Use the pale one for bright skies. */
   --veil:
+    linear-gradient(to bottom, rgb(20 32 24 / 0.48) 4.5rem, transparent 10rem),
+    linear-gradient(to top, rgb(20 32 24 / 0.7), rgb(20 32 24 / 0.38) 60%, rgb(20 32 24 / 0.04));
+  --veil-pale:
     linear-gradient(to bottom, rgb(20 32 24 / 0.55) 4.5rem, transparent 11rem),
     linear-gradient(to top, rgb(20 32 24 / 0.78), rgb(20 32 24 / 0.58) 60%, rgb(20 32 24 / 0.34));
 

@@ -7,7 +7,7 @@ import { isConfirmed } from '../lib/content';
 const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Surroundings | Royal Eco Hut" description="Chapramari forest, tea gardens and the Himalayan foothills around Nagrakata in the Dooars.">
-  <PageHero eyebrow="Surroundings" title="Tea gardens, forest and the foothills" intro="Across the river lies the Chapramari forest. Behind the resort, tea, and beyond it the Himalayas." photo="tea-field" alt="Tea bushes under tall shade trees" />
+  <PageHero eyebrow="Surroundings" title="Tea gardens, forest and the foothills" intro="Across the river lies the Chapramari forest. Behind the resort, tea, and beyond it the Himalayas." photo="tea-field" pale alt="Tea bushes under tall shade trees" />
   <section class="section wrap">
     <ul class="places">
       {places.map((p) => (
