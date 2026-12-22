@@ -23,5 +23,11 @@
   "timings": {
     "checkIn": "TODO(client)",
     "checkOut": "TODO(client)"
+  },
+  "fallbacks": {
+    "note": "Shown while the matching fact is still TODO(client).",
+    "price": "Price on request",
+    "timings": "Ask us about check-in and check-out times.",
+    "whatsapp": "Our WhatsApp number will be listed here soon. Until then, please message us on Facebook."
   }
 }

@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import { whatsappLink } from '../lib/whatsapp';
+import { confirmedOr, isConfirmed } from '../lib/content';
+import site from '../content/site.json';
 
 const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.data.order);
 const items = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
@@ -18,10 +20,11 @@ const items = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await 
           <h2>{s.data.name}</h2>
           <p>{s.data.summary}</p>
           <dl>
-            <dt>From</dt><dd class="todo">{s.data.price}</dd>
-            <dt>Sleeps</dt><dd class="todo">{s.data.sleeps}</dd>
+            <dt>Rate</dt><dd class="soft">{confirmedOr(s.data.price, site.fallbacks.price)}</dd>
+            {isConfirmed(s.data.sleeps) && <dt>Sleeps</dt>}
+            {isConfirmed(s.data.sleeps) && <dd class="soft">{s.data.sleeps}</dd>}
           </dl>
-          <div class="todo body"><s.Content /></div>
+          {isConfirmed(s.body) && <div class="soft body"><s.Content /></div>}
           <a class="btn" href={whatsappLink(`Hello Royal Eco Hut, I would like to enquire about the ${s.data.name}.`)}>Enquire on WhatsApp</a>
         </div>
       </div>
@@ -34,6 +37,6 @@ const items = await Promise.all(stays.map(async (s) => ({ ...s, Content: (await 
   dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.5rem; margin: 0 0 var(--space-s); font-size: var(--step--1); letter-spacing: 0.08em; }
   dt { text-transform: uppercase; color: var(--river); }
   dd { margin: 0; }
-  .todo { color: var(--ink-soft); }
+  .soft { color: var(--ink-soft); }
   .body { margin-bottom: var(--space-s); }
 </style>
