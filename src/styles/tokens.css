@@ -10,6 +10,11 @@
   --clay: #a9663f;       /* earthen accent, large text and lines only */
   --line: #d6d0c0;
 
+  /* Shade over hero photos. Keeps white text readable on pale skies. */
+  --veil:
+    linear-gradient(to bottom, rgb(20 32 24 / 0.55) 4.5rem, transparent 11rem),
+    linear-gradient(to top, rgb(20 32 24 / 0.78), rgb(20 32 24 / 0.5) 60%, rgb(20 32 24 / 0.22));
+
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 

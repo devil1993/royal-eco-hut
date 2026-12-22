@@ -103,7 +103,7 @@ const tones = ['tea', 'river'] as const;
 <style>
   .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; }
   .hero :global(.slot) { position: absolute; inset: 0; aspect-ratio: auto !important; margin: 0; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 32 24 / 0.65), transparent 55%); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: var(--veil); }
   .hero__text { position: relative; z-index: 1; padding-bottom: var(--space-l); }
   .hero h1 { max-width: 14ch; }
   .eyebrow.light { color: #cfdcd0; }
