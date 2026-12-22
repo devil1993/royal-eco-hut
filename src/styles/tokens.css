@@ -13,7 +13,7 @@
   /* Shade over hero photos. Keeps white text readable on pale skies. */
   --veil:
     linear-gradient(to bottom, rgb(20 32 24 / 0.55) 4.5rem, transparent 11rem),
-    linear-gradient(to top, rgb(20 32 24 / 0.78), rgb(20 32 24 / 0.5) 60%, rgb(20 32 24 / 0.22));
+    linear-gradient(to top, rgb(20 32 24 / 0.78), rgb(20 32 24 / 0.58) 60%, rgb(20 32 24 / 0.34));
 
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
