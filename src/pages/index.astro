@@ -6,6 +6,7 @@ import Testimonials from '../components/Testimonials.astro';
 import site from '../content/site.json';
 import social from '../content/social.json';
 import { whatsappLink } from '../lib/whatsapp';
+import { confirmedOr } from '../lib/content';
 
 const stays = (await getCollection('stays')).sort((a, b) => a.data.order - b.data.order);
 const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
@@ -40,7 +41,7 @@ const tones = ['tea', 'river'] as const;
             <PhotoSlot ratio="4 / 5" label={s.data.name} tone={tones[i % 2]} photo={s.data.image} alt={s.data.name} sizes="(min-width: 60rem) 40vw, 100vw" />
             <h3>{s.data.name}</h3>
             <p>{s.data.summary}</p>
-            <p class="muted"><small>{s.data.price}</small></p>
+            <p class="muted"><small>{confirmedOr(s.data.price, site.fallbacks.price)}</small></p>
           </article>
         ))}
       </div>
@@ -103,7 +104,7 @@ const tones = ['tea', 'river'] as const;
 <style>
   .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; }
   .hero :global(.slot) { position: absolute; inset: 0; aspect-ratio: auto !important; margin: 0; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 32 24 / 0.65), transparent 55%); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: var(--veil); }
   .hero__text { position: relative; z-index: 1; padding-bottom: var(--space-l); }
   .hero h1 { max-width: 14ch; }
   .eyebrow.light { color: #cfdcd0; }

@@ -2,7 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import site from '../content/site.json';
-import { whatsappLink } from '../lib/whatsapp';
+import { hasWhatsapp, whatsappLink } from '../lib/whatsapp';
+import { isConfirmed } from '../lib/content';
+
+const { checkIn, checkOut } = site.timings;
+const timings = isConfirmed(checkIn) && isConfirmed(checkOut) ? `Check-in ${checkIn} · Check-out ${checkOut}` : site.fallbacks.timings;
 
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Royal Eco Hut, Khairbari, Nagrakata, West Bengal 735225');
 ---
@@ -12,14 +16,15 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
     <div>
       <h2>Plan your stay</h2>
       <p>Message us for dates, rooms, transfers and activities.</p>
-      <p><a class="btn" href={whatsappLink()}>Message on WhatsApp</a></p>
-      <p class="todo"><small>{site.contact.whatsapp}</small></p>
+      {hasWhatsapp
+        ? <p><a class="btn" href={whatsappLink()}>Message on WhatsApp</a></p>
+        : <div><p class="soft">{site.fallbacks.whatsapp}</p><p><a class="btn" href={site.social.facebook} rel="noopener">Message on Facebook</a></p></div>}
     </div>
     <div>
       <h2>Find us</h2>
       <p>{site.location.area}<br />{site.location.region} {site.location.pin}</p>
       <p><a href={mapUrl} rel="noopener">Open in Google Maps</a></p>
-      <p class="todo"><small>Check-in {site.timings.checkIn} · Check-out {site.timings.checkOut}</small></p>
+      <p class="soft"><small>{timings}</small></p>
     </div>
     <div>
       <h2>Follow</h2>
@@ -34,5 +39,5 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
 <style>
   .grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   h2 { font-size: var(--step-1); }
-  .todo { color: var(--ink-soft); }
+  .soft { color: var(--ink-soft); }
 </style>
